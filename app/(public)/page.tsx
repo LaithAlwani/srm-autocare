@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { HoverPrefetchLink } from "@/components/ui/hover-prefetch-link";
 import Image from "next/image";
 import { useQuery } from "convex/react";
 import { ChevronDown } from "lucide-react";
@@ -145,7 +145,7 @@ export default function HomePage() {
                 const Icon = resolveIcon(s.icon);
                 const span = idx === 0 || idx === 3 ? "md:col-span-8" : "md:col-span-4";
                 return (
-                  <Link
+                  <HoverPrefetchLink
                     key={s._id}
                     href="/services"
                     className={`${span} gloss-card group relative overflow-hidden min-h-[360px] block`}
@@ -173,7 +173,7 @@ export default function HomePage() {
                         <ServiceDescription text={s.description} className="max-w-md" />
                       </div>
                     </div>
-                  </Link>
+                  </HoverPrefetchLink>
                 );
               })}
             </div>

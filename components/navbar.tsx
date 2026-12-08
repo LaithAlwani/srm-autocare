@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { HoverPrefetchLink } from "@/components/ui/hover-prefetch-link";
 import Image from "next/image";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -13,7 +13,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full bg-surface/85 backdrop-blur-md border-b border-border">
       <div className="container-stitch py-4 flex items-center justify-between">
-        <Link
+        <HoverPrefetchLink
           href="/"
           aria-label={siteConfig.name}
           className="inline-flex flex-col items-end leading-none"
@@ -30,17 +30,17 @@ export function Navbar() {
           <span className="-mt-3 -mr-8 text-label-tech text-foreground-muted">
             auto care
           </span>
-        </Link>
+        </HoverPrefetchLink>
 
         <nav className="hidden md:flex items-center gap-10">
           {siteConfig.nav.map((item) => (
-            <Link
+            <HoverPrefetchLink
               key={item.href}
               href={item.href}
               className="text-label-tech text-foreground-muted hover:text-foreground transition-colors"
             >
               {item.label}
-            </Link>
+            </HoverPrefetchLink>
           ))}
           <ButtonLink href="/book" variant="primary" size="sm">
             Book Now
@@ -70,14 +70,14 @@ export function Navbar() {
         <div className="min-h-0">
           <div className="container-stitch py-6 flex flex-col gap-4">
             {siteConfig.nav.map((item) => (
-              <Link
+              <HoverPrefetchLink
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="text-label-tech text-foreground-muted hover:text-foreground py-2 transition-colors"
               >
                 {item.label}
-              </Link>
+              </HoverPrefetchLink>
             ))}
             <ButtonLink href="/book" variant="primary" size="md" block>
               Book Now

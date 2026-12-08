@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { HoverPrefetchLink } from "@/components/ui/hover-prefetch-link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useQuery } from "convex/react";
@@ -104,9 +104,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const sidebarBody = (
     <div className="flex flex-col h-full">
       <div className="p-6 border-b border-border">
-        <Link href="/" className="text-headline-md font-extrabold uppercase tracking-tighter block">
+        <HoverPrefetchLink href="/" className="text-headline-md font-extrabold uppercase tracking-tighter block">
           {siteConfig.name}
-        </Link>
+        </HoverPrefetchLink>
         <span className="text-label-tech text-primary">Admin</span>
       </div>
       <nav className="p-4 space-y-1 flex-1 overflow-y-auto">
@@ -114,7 +114,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
           const Icon = item.icon;
           return (
-            <Link
+            <HoverPrefetchLink
               key={item.href}
               href={item.href}
               className={`flex items-center gap-3 px-4 py-3 text-label-tech transition-colors border-l-2 ${
@@ -125,7 +125,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             >
               <Icon size={16} />
               {item.label}
-            </Link>
+            </HoverPrefetchLink>
           );
         })}
       </nav>
@@ -160,12 +160,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
         >
           <Menu size={18} />
         </button>
-        <Link
+        <HoverPrefetchLink
           href="/admin"
           className="text-headline-md font-extrabold uppercase tracking-tighter"
         >
           {siteConfig.shortName} <span className="text-primary">Admin</span>
-        </Link>
+        </HoverPrefetchLink>
         {/* Spacer to keep the title visually centered between the burger and a
             same-width invisible element on the right. */}
         <span className="w-10 h-10" aria-hidden="true" />

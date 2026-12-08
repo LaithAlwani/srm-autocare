@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverPrefetchLink } from "@/components/ui/hover-prefetch-link";
 import { tv, type VariantProps } from "tailwind-variants";
 import { twMerge } from "tailwind-merge";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
@@ -52,8 +52,8 @@ type ButtonLinkProps = {
 
 export function ButtonLink({ href, variant, size, block, className, children }: ButtonLinkProps) {
   return (
-    <Link href={href} className={twMerge(button({ variant, size, block }), className)}>
+    <HoverPrefetchLink href={href} className={twMerge(button({ variant, size, block }), className)}>
       {children}
-    </Link>
+    </HoverPrefetchLink>
   );
 }

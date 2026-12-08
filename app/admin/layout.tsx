@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ConvexAuthNextjsServerProvider } from "@convex-dev/auth/nextjs/server";
+import { AdminProviders } from "../providers";
 
 // Applies to /admin and every nested route (login + authed pages). The
 // `noindex, nofollow` directive in the meta tag is the authoritative
@@ -15,6 +17,13 @@ export const metadata: Metadata = {
   },
 };
 
+// Auth lives here rather than in the root layout: the server provider reads
+// the session cookies, which makes everything beneath it render per request.
+// Scoping it to /admin keeps the public pages static.
 export default function AdminLayout({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+  return (
+    <ConvexAuthNextjsServerProvider>
+      <AdminProviders>{children}</AdminProviders>
+    </ConvexAuthNextjsServerProvider>
+  );
 }

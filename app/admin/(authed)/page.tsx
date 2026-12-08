@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { HoverPrefetchLink } from "@/components/ui/hover-prefetch-link";
 import { useQuery } from "convex/react";
 import {
   ArrowDownRight,
@@ -94,12 +94,12 @@ export default function AdminDashboard() {
       <div className="gloss-card">
         <div className="flex items-center justify-between p-4 md:p-6 border-b border-border">
           <h2 className="text-headline-md uppercase">Recent bookings</h2>
-          <Link
+          <HoverPrefetchLink
             href="/admin/bookings"
             className="text-label-tech text-primary hover:underline flex items-center gap-1"
           >
             View all <ArrowRight size={12} />
-          </Link>
+          </HoverPrefetchLink>
         </div>
         {bookings === undefined ? (
           <div className="p-6 text-foreground-muted">Loading...</div>

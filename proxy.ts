@@ -18,7 +18,7 @@ export default convexAuthNextjsMiddleware(async (request, { convexAuth }) => {
 });
 
 export const config = {
-  // The library needs to see all requests so it can refresh the session cookie
-  // and serve the /api/auth route — match everything except static assets.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  // Only the admin area and the auth API need the session cookie. Everything
+  // else is public and static, so it skips the proxy entirely.
+  matcher: ["/admin/:path*", "/api/auth/:path*"],
 };

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   },
 };
 
+// /book and /book/success read the query string with useSearchParams(). On a
+// statically prerendered route that hook needs a Suspense boundary above it,
+// so the shell is served from the CDN and the page fills in on the client.
 export default function BookLayout({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+  return <Suspense fallback={null}>{children}</Suspense>;
 }

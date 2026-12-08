@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { unstable_cache } from "next/cache";
 import { fetchQuery } from "convex/nextjs";
 import { api } from "@/convex/_generated/api";
 import { Container } from "@/components/ui/container";
@@ -14,8 +15,18 @@ import { heroMedia } from "@/config/media";
 // per visitor for the lifetime of the page.
 export const revalidate = 300;
 
+// Convex's fetchQuery sends its request with `cache: "no-store"`, which on
+// its own makes this route render on every request and silently defeats the
+// `revalidate` above. Wrapping it in Next's data cache is what actually
+// makes the page static + ISR.
+const getGalleryItems = unstable_cache(
+  () => fetchQuery(api.gallery.list, {}),
+  ["gallery-list"],
+  { revalidate: 300 },
+);
+
 export default async function GalleryPage() {
-  const items = await fetchQuery(api.gallery.list, {});
+  const items = await getGalleryItems();
 
   const beforeAfters = items.filter(
     (i): i is typeof i & { beforeImageUrl: string } =>

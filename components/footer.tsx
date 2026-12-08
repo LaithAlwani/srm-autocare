@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverPrefetchLink } from "@/components/ui/hover-prefetch-link";
 import Image from "next/image";
 import { Camera, Mail, MapPin, Phone, Share2 } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -11,12 +11,12 @@ export function Footer() {
       <div className="container-stitch section-y grid grid-cols-1 md:grid-cols-4 gap-12">
         {/* Brand */}
         <div>
-          <Link
+          <HoverPrefetchLink
             href="/"
             className="font-display text-headline-md font-black uppercase text-foreground block mb-6"
           >
             {siteConfig.name}
-          </Link>
+          </HoverPrefetchLink>
           <p className="text-body-md text-foreground-muted max-w-xs">
             {siteConfig.description}
           </p>
@@ -28,12 +28,12 @@ export function Footer() {
           <ul className="space-y-4">
             {siteConfig.footerNav.navigation.map((link) => (
               <li key={link.href}>
-                <Link
+                <HoverPrefetchLink
                   href={link.href}
                   className="text-body-md text-foreground-muted hover:text-foreground transition-colors"
                 >
                   {link.label}
-                </Link>
+                </HoverPrefetchLink>
               </li>
             ))}
           </ul>
@@ -110,9 +110,9 @@ export function Footer() {
           <ul className="mt-8 space-y-3 text-body-md text-foreground-muted">
             {siteConfig.footerNav.legal.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-foreground transition-colors">
+                <HoverPrefetchLink href={link.href} className="hover:text-foreground transition-colors">
                   {link.label}
-                </Link>
+                </HoverPrefetchLink>
               </li>
             ))}
           </ul>
